@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useMemo,useState} from 'react';
 import Link from 'next/link';
+import Asistente from './asistente';
 import {createClient} from '@supabase/supabase-js';
 import {ejemplo, estados, filtrar, resumen} from '../lib/pedidos.mjs';
 
@@ -77,6 +78,7 @@ export default function Portal({soloDemo = false}){
         {db&&<div className="session"><span>{session.user.email}</span><button onClick={logout}>Cerrar sesión</button></div>}
         {message&&<p role="alert">{message}</p>}
         <div className="stats">{[['Pedidos',stats.total,'box'],['Abiertos',stats.activos,'clock'],['Total en USD',amount(stats.centavos),'wallet']].map(([label,value,icon])=><div className="card metric" key={label}><div><span>{label}</span><strong>{busy?'…':value}</strong></div><i><Icon name={icon}/></i></div>)}</div>
+        {soloDemo&&<Asistente />}
         <div className="analytics">
           <section className="card chart-panel">
             <h2>Pedidos por estado</h2>

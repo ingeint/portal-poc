@@ -14,3 +14,9 @@ Con Node.js 24, ejecuta `npm ci`, `npm test` y `npm run dev`. Abre http://localh
 4. Verifica: A ve DEMO-A01 y DEMO-A02; B solo DEMO-B01; sin sesión no hay acceso. La política de lectura se hace cumplir en Postgres, no en la pantalla. La aplicación no permite escribir pedidos. Hasta completar estas pruebas con las cuentas de QA, no usar datos reales.
 
 El modo sin variables muestra una maqueta. El modo con ambas variables muestra el inicio de sesión de Supabase y no usa la maqueta como respaldo cuando la conexión falla.
+
+## Asistente de pedidos
+
+En `/demo` el chat usa exclusivamente los pedidos ficticios del repositorio. Las consultas por código, estado y total responden localmente, sin red ni consumo de IA. No consulta Supabase ni permite escrituras. Las respuestas siempre se calculan con los datos; el modelo opcional solo clasifica la intención.
+
+Para habilitar la interpretación de preguntas adicionales configura las variables de `.env.example` en el proyecto de prueba. Usa un modelo de AI Gateway compatible con salida JSON; revisa el saldo, la recarga automática y los costos de Redis antes de activar ambas banderas. El límite de modelo es global y atómico: 30 solicitudes por día UTC, con 240 caracteres de entrada por solicitud y 96 tokens de salida solicitados. Ante error de Redis, límite alcanzado, error del modelo o credenciales ausentes, no se habilita el gasto sin el control y queda el modo local. La salida del modelo se valida y jamás se muestra directamente.

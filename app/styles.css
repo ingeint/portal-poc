@@ -32,3 +32,11 @@ footer{margin-top:14px;color:var(--muted);font-size:.73rem}
 .section-title span,th{background:#161f34;color:#b6c3dd}.description,label{color:#bdc8de}input,select{background:#0b1526;border-color:#2b3b57;color:#edf5ff}input::placeholder{color:#9aabc4}td{border-color:#263550}tbody tr:hover{background:#15243b}.confirmado{background:#143543;color:#83eafd}.en_proceso{background:#3b2e1d;color:#ffd38a}.entregado{background:#302844;color:#d1bfff}.login button,.session button{color:#0b1d29;border-color:#64d6e8;background:#64d6e8}
 @media(max-width:760px){.sidebar{padding:9px 16px}.sidebar nav{margin:0}.topbar{min-height:40px}}
 @media(max-width:600px){.analytics{grid-template-columns:minmax(0,1fr)}.chart-panel{padding:12px}.donut-layout{grid-template-columns:105px minmax(0,1fr)}}
+
+.assistant{margin:0 0 12px;padding:13px 16px;border-color:#295069}
+.assistant-heading{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center}.assistant-heading p{font-size:.76rem;color:var(--muted);margin-top:3px}.assistant-glyph{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#142d42;color:#64e8f6;font-size:1.18rem}
+.assistant button{background:#162a3e;border-color:#2c526d;color:#b4f7ff;cursor:pointer;font-size:.77rem;font-weight:700}.assistant button:disabled{cursor:default}
+#assistant-chat{margin-top:14px}.assistant-suggestions{display:flex;flex-wrap:wrap;gap:6px}.assistant-suggestions button{background:#111e30;color:#c7e5fa}
+.assistant-log{max-height:248px;overflow:auto;margin:9px 0;color:#e7f2fb;font-size:.82rem}.assistant-turn{display:grid;gap:5px;margin:8px 0}.assistant-q,.assistant-a{padding:8px 10px;border-radius:8px}.assistant-q{background:#222c46;justify-self:end}.assistant-a{background:#102a3a;justify-self:start}.assistant-a small,.assistant-note{display:block;margin-top:4px;color:#a5bbd0;font-size:.67rem}
+.assistant form>div{display:flex;align-items:flex-end;gap:8px}.assistant form input{margin-top:4px}.assistant form button{min-width:65px}.assistant-note{margin-top:7px}
+@media(max-width:520px){.assistant-heading{grid-template-columns:34px minmax(0,1fr)}.assistant-heading button{grid-column:1/-1;justify-self:start}}
