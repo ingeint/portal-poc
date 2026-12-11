@@ -50,6 +50,16 @@ export default function Portal({soloDemo = false}){
     setResult(null);setQ('');setStatus('');setMessage('');
   }
   const data=db?(uid&&result?.uid===uid?result.rows:[]):ejemplo, list=filtrar(data,q,status), stats=resumen(data);
+  const segments=Object.entries(estados).map(([key,label],i)=>{
+    const group=data.filter(p=>p.estado===key);
+    return {key,label,count:group.length,centavos:group.reduce((sum,p)=>sum+p.total_centavos,0),color:['#38d9f5','#ffc66f','#a28bff'][i]};
+  });
+  let angle=0;
+  const stops=segments.filter(v=>v.count>0).map(v=>{
+    const start=angle; angle+=v.count/stats.total*360;
+    return v.color+' '+start+'deg '+angle+'deg';
+  });
+  const maxValue=Math.max(1,...segments.map(v=>v.centavos));
   return <div className="shell">
     <aside className="sidebar">
       <Link className="brand" href="/"><span className="brand-mark" aria-hidden="true">i</span><span><b>INGEINT</b><small>Portal de clientes</small></span></Link>
@@ -67,6 +77,21 @@ export default function Portal({soloDemo = false}){
         {db&&<div className="session"><span>{session.user.email}</span><button onClick={logout}>Cerrar sesión</button></div>}
         {message&&<p role="alert">{message}</p>}
         <div className="stats">{[['Pedidos',stats.total,'box'],['Abiertos',stats.activos,'clock'],['Total en USD',amount(stats.centavos),'wallet']].map(([label,value,icon])=><div className="card metric" key={label}><div><span>{label}</span><strong>{busy?'…':value}</strong></div><i><Icon name={icon}/></i></div>)}</div>
+        <div className="analytics">
+          <section className="card chart-panel">
+            <h2>Pedidos por estado</h2>
+            <p>Distribución de los pedidos disponibles</p>
+            <div className="donut-layout">
+              <div className="donut" aria-hidden="true" style={{background:stops.length?'conic-gradient('+stops.join(',')+')':'#263755'}}><div><strong>{stats.total}</strong><span>pedidos</span></div></div>
+              <ul className="legend">{segments.map(v=><li key={v.key}><i style={{background:v.color}}/><span>{v.label}</span><b>{v.count}</b></li>)}</ul>
+            </div>
+          </section>
+          <section className="card chart-panel">
+            <h2>Monto por estado</h2>
+            <p>Valor de los pedidos en dólares</p>
+            <ul className="bar-chart">{segments.map(v=><li key={v.key}><div><span>{v.label}</span><b>{amount(v.centavos)}</b></div><div className="bar-track" aria-hidden="true"><i style={{width:(100*v.centavos/maxValue)+'%',background:v.color}}/></div></li>)}</ul>
+          </section>
+        </div>
         <section className="card orders"><div className="section-title"><h2>Registro de pedidos</h2><span>{list.length} {list.length===1?'resultado':'resultados'}</span></div>
           <div className="filters"><label>Buscar <span className="search-field"><Icon name="search"/><input type="search" placeholder="Código o descripción" value={q} onChange={e=>setQ(e.target.value)} /></span></label><label>Estado <select value={status} onChange={e=>setStatus(e.target.value)}><option value="">Todos</option>{Object.entries(estados).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label></div>
           {busy?<p role="status">Cargando pedidos…</p>:loadError?<p role="alert">No se pudieron consultar los pedidos.</p>:list.length?<div className="table-scroll"><table><thead><tr><th>Pedido</th><th>Descripción</th><th>Estado</th><th>Monto USD</th></tr></thead><tbody>{list.map(p=><tr key={p.id}><td className="order-code"><span className="order-icon"><Icon name="box"/></span>{p.codigo}</td><td className="description">{p.detalle}</td><td className="order-state"><span className={'state '+p.estado}>{estados[p.estado]}</span></td><td className="order-total">{amount(p.total_centavos)}</td></tr>)}</tbody></table></div>:<p>No hay pedidos que coincidan.</p>}
